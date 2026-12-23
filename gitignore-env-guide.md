@@ -59,6 +59,48 @@ JWT_SECRET=
    git status
    ```
 
+## Try it with `console.log`
+
+1. Add test values to `.env` (use fake ones):
+
+   ```env
+   PASSWORD=mysecret123
+   PORT=5000
+   ```
+
+2. Create `test.js` in the same folder:
+
+   ```js
+   require('dotenv').config({ quiet: true });
+
+   console.log(process.env.PASSWORD);
+   console.log(process.env.PORT);
+   console.log(typeof process.env.PORT);
+   console.log(process.env.USERNAME_APP);
+   ```
+
+3. Run it:
+
+   ```bash
+   node test.js
+   ```
+
+4. Output:
+
+   ```text
+   mysecret123
+   5000
+   string
+   undefined
+   ```
+
+What this shows:
+
+- Every value is a **string**, so use `Number(process.env.PORT)` if you need a number.
+- A name that isn't set gives `undefined`. You can add a fallback: `process.env.USERNAME_APP || 'guest'`.
+- If `PASSWORD` shows `undefined`, check that the file is named exactly `.env` (not `.env.txt`), that you saved it, and that you ran `node` from the same folder.
+- Only log fake values. Remove these `console.log` lines before using real passwords.
+
 ## Watch out
 
 - If `.env` was already committed, untrack it and commit:
